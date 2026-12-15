@@ -1,7 +1,12 @@
 ---
 import Logo from "./Logo.astro";
+import { path } from "../lib/paths";
 
-const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+let pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+if (base && pathname.startsWith(base)) {
+  pathname = pathname.slice(base.length) || "/";
+}
 
 const links = [
   { href: "/", label: "Home" },
@@ -20,7 +25,7 @@ function isActive(href: string) {
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="Beer Cross Woodland Burials home">
+    <a class="brand" href={path("/")} aria-label="Beer Cross Woodland Burials home">
       <span class="brand-mark">
         <Logo />
       </span>
@@ -36,7 +41,7 @@ function isActive(href: string) {
         {
           links.map((link) => (
             <li>
-              <a href={link.href} aria-current={isActive(link.href) ? "page" : undefined}>
+              <a href={path(link.href)} aria-current={isActive(link.href) ? "page" : undefined}>
                 {link.label}
               </a>
             </li>

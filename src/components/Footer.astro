@@ -1,5 +1,6 @@
 ---
 import Logo from "./Logo.astro";
+import { path } from "../lib/paths";
 
 const year = new Date().getFullYear();
 ---
@@ -20,7 +21,7 @@ const year = new Date().getFullYear();
       <h2>Visit</h2>
       <p>Beer Cross, Sampford Courtenay, Okehampton, Devon</p>
       <p><strong>Open to visit at any time</strong> — the site is unmanned.</p>
-      <p><a href="/directions">Directions &amp; hours</a></p>
+      <p><a href={path("/directions")}>Directions &amp; hours</a></p>
     </div>
 
     <div>
@@ -39,7 +40,7 @@ const year = new Date().getFullYear();
         target="_blank"
       >
         <img
-          src="/images/site/anbg-logo.jpg"
+          src={path("/images/site/anbg-logo.jpg")}
           alt="Association of Natural Burial Grounds"
           width="120"
           height="120"
@@ -59,9 +60,9 @@ const year = new Date().getFullYear();
   <div class="wrap footer-bottom">
     <p>© Beer Cross Woodland Burials {year}</p>
     <nav aria-label="Footer">
-      <a href="/faqs">FAQs</a>
-      <a href="/terms">Terms &amp; Conditions</a>
-      <a href="/useful-links">Useful Links</a>
+      <a href={path("/faqs")}>FAQs</a>
+      <a href={path("/terms")}>Terms &amp; Conditions</a>
+      <a href={path("/useful-links")}>Useful Links</a>
     </nav>
   </div>
 </footer>

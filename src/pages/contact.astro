@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { path } from "../lib/paths";
 ---
 
 <BaseLayout
@@ -36,7 +37,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           Okehampton<br />
           Devon
         </p>
-        <p><a href="/directions">Directions &amp; hours</a></p>
+        <p><a href={path("/directions")}>Directions &amp; hours</a></p>
 
         <h3>Correspondence</h3>
         <p>

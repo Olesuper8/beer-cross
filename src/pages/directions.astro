@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { path } from "../lib/paths";
 
 const routes = [
   {
@@ -81,7 +82,7 @@ const routes = [
 
         <div class="media-frame visit-photo">
           <img
-            src="/images/site/DSC_0039-e1504032988488.jpg"
+            src={path("/images/site/DSC_0039-e1504032988488.jpg")}
             alt="The Beer Cross fingerpost pointing to Belstone, Sticklepath and Sampford Courtenay"
             width="2592"
             height="3872"

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { galleryItems } from "../data/gallery";
+import { path } from "../lib/paths";
 ---
 
 <BaseLayout
@@ -27,13 +28,13 @@ import { galleryItems } from "../data/gallery";
               <button
                 type="button"
                 class="gallery-item"
-                data-large={item.large}
+                data-large={path(item.large)}
                 data-alt={item.alt}
                 aria-label={`View larger: ${item.alt}`}
               >
                 <img
-                  src={item.thumb}
-                  srcset={`${item.thumb} 500w, ${item.large} 1400w`}
+                  src={path(item.thumb)}
+                  srcset={`${path(item.thumb)} 500w, ${path(item.large)} 1400w`}
                   sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 280px"
                   alt={item.alt}
                   width={item.portrait ? 333 : 500}

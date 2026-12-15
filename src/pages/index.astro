@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { path } from "../lib/paths";
 ---
 
 <BaseLayout
@@ -11,7 +12,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <div class="essentials-photo">
       <img
         class="hero-photo"
-        src="/images/gallery/large/_EGM2979-2.jpg"
+        src={path("/images/gallery/large/_EGM2979-2.jpg")}
         alt="Wide landscape towards Belstone Tor from Beer Cross Woodland Burials"
         width="2048"
         height="1366"
@@ -66,7 +67,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           </p>
           <div class="journey-actions">
             <a class="btn btn-primary" href="tel:01363877807">Call now</a>
-            <a class="btn btn-secondary" href="/contact">Contact details</a>
+            <a class="btn btn-secondary" href={path("/contact")}>Contact details</a>
           </div>
         </article>
 
@@ -78,8 +79,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             The burial fee is paid later, at the time of interment.
           </p>
           <div class="journey-actions">
-            <a class="btn btn-secondary" href="/prices">See prices</a>
-            <a class="btn btn-secondary" href="/woodland-burials">Burials &amp; plots</a>
+            <a class="btn btn-secondary" href={path("/prices")}>See prices</a>
+            <a class="btn btn-secondary" href={path("/woodland-burials")}>Burials &amp; plots</a>
           </div>
         </article>
       </div>
@@ -116,7 +117,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       </div>
 
       <p>
-        <a class="btn btn-secondary" href="/prices">Full price list &amp; notes</a>
+        <a class="btn btn-secondary" href={path("/prices")}>Full price list &amp; notes</a>
       </p>
     </div>
   </section>
@@ -139,12 +140,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           </p>
         </div>
         <p class="section-cta">
-          <a class="btn btn-primary" href="/gallery">See photographs of the grounds</a>
+          <a class="btn btn-primary" href={path("/gallery")}>See photographs of the grounds</a>
         </p>
       </div>
       <div class="media-frame landscape">
         <img
-          src="/images/gallery/large/_EGM2870-2.jpg"
+          src={path("/images/gallery/large/_EGM2870-2.jpg")}
           alt="Young trees and meadow at Beer Cross Woodland Burials"
           width="2048"
           height="1366"
@@ -158,7 +159,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <div class="wrap split split-reverse">
       <div class="media-frame">
         <img
-          src="/images/gallery/large/_EGM2887-2.jpg"
+          src={path("/images/gallery/large/_EGM2887-2.jpg")}
           alt="Detail of the woodland site at Beer Cross"
           width="1366"
           height="2048"
@@ -173,7 +174,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           shelter for gatherings of about 30 people.
         </p>
         <p class="section-cta">
-          <a class="btn btn-secondary" href="/directions">Directions &amp; hours</a>
+          <a class="btn btn-secondary" href={path("/directions")}>Directions &amp; hours</a>
         </p>
       </div>
     </div>

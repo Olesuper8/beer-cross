@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { path } from "../lib/paths";
 ---
 
 <BaseLayout
@@ -125,7 +126,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <h2>Prices</h2>
       <p>
         A full list of prices is available on request and on our
-        <a href="/prices">prices page</a>.
+        <a href={path("/prices")}>prices page</a>.
       </p>
 
       <h2>Feedback &amp; complaints</h2>

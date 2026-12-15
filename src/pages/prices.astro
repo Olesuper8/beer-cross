@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { path } from "../lib/paths";
 ---
 
 <BaseLayout
@@ -65,7 +66,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
       <div class="price-cta">
         <a class="btn btn-phone" href="tel:01363877807">Call about booking</a>
-        <a class="btn btn-secondary" href="/contact">Send a short message</a>
+        <a class="btn btn-secondary" href={path("/contact")}>Send a short message</a>
       </div>
     </div>
   </section>

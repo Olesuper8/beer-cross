@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { path } from "../lib/paths";
 
 const faqs = [
   {
@@ -73,7 +74,7 @@ const faqs = [
       }
       <p style="margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
         <a class="btn btn-phone" href="tel:01363877807">Call 01363 877807</a>
-        <a class="btn btn-secondary" href="/contact">Send a short message</a>
+        <a class="btn btn-secondary" href={path("/contact")}>Send a short message</a>
       </p>
     </div>
   </section>

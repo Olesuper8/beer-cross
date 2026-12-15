@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { path } from "../lib/paths";
 ---
 
 <BaseLayout
@@ -16,7 +17,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       </p>
       <div class="path-links">
         <a class="btn btn-phone" href="tel:01363877807">Need a burial now? Call</a>
-        <a class="btn btn-secondary" href="/prices">Reserve a plot — see prices</a>
+        <a class="btn btn-secondary" href={path("/prices")}>Reserve a plot — see prices</a>
       </div>
     </div>
   </section>
@@ -44,7 +45,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       </div>
       <div class="media-frame">
         <img
-          src="/images/gallery/large/_EGM2937-2.jpg"
+          src={path("/images/gallery/large/_EGM2937-2.jpg")}
           alt="Native trees planted across the Beer Cross burial ground"
           width="2048"
           height="1366"
@@ -58,7 +59,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <div class="wrap split split-reverse">
       <div class="media-frame">
         <img
-          src="/images/site/burial-scene.jpg"
+          src={path("/images/site/burial-scene.jpg")}
           alt="A woodland burial setting with flowers and young trees"
           width="1400"
           height="2100"
@@ -74,7 +75,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </p>
         <p>
           Coffins made from sustainable products are encouraged. Our
-          <a href="/useful-links">useful links</a> section lists coffins from local craftsmen
+          <a href={path("/useful-links")}>useful links</a> section lists coffins from local craftsmen
           that we permit.
         </p>
         <p>
@@ -98,7 +99,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <li>There have been 91 burials to date.</li>
       </ul>
       <p style="margin-top: 2rem;">
-        <a class="btn btn-primary" href="/contact">Ask about a plot</a>
+        <a class="btn btn-primary" href={path("/contact")}>Ask about a plot</a>
       </p>
     </div>
   </section>
