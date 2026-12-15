@@ -1,0 +1,28 @@
+---
+interface Props {
+  class?: string;
+  title?: string;
+}
+
+const {
+  class: className = "",
+  title = "Beer Cross Woodland Burials",
+} = Astro.props;
+---
+
+<img
+  class={`logo ${className}`.trim()}
+  src="/images/logo.png"
+  alt={title}
+  width="243"
+  height="150"
+  decoding="async"
+/>
+
+<style>
+  .logo {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

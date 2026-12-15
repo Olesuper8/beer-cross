@@ -1,0 +1,80 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const faqs = [
+  {
+    q: "How do I arrange a funeral at Beer Cross?",
+    a: "You can arrange a funeral through your own undertaker, who will make the necessary arrangements with us, or you can arrange it yourself. We can assist if you want to arrange it yourself — see our Useful Links for guides. If you wish to take out a funeral plan with an undertaker that includes Beer Cross, the undertaker should contact us before a plot can be reserved.",
+  },
+  {
+    q: "Can I pre-book a plot?",
+    a: "Yes. We ask that the plot fee of £800 is paid to reserve a space. The interment fee is paid at the time of burial.",
+  },
+  {
+    q: "Can I book plots for my whole family?",
+    a: "Yes. One plot holds one burial, so reserve as many sites as you need for a family. Plots sit within a young woodland and trees may become established over time on a chosen plot. In that case we would not disturb established roots, and we would consult you if this situation arises.",
+  },
+  {
+    q: "I am not sure what type of coffin I want.",
+    a: "As Beer Cross is a natural burial ground, please consider a softwood coffin, willow weaving, or a felt shroud. Our Useful Links page points to manufacturers. To be truly green, ask where the materials are sourced — choose local English materials where you can. We can also purchase a coffin for you if required.",
+  },
+  {
+    q: "How will my family know where a grave is?",
+    a: "The site has been professionally surveyed. You will be given a map showing the grave location. We also hold a central record of burials that can be viewed at any time by a relevant person.",
+  },
+  {
+    q: "How will the site be maintained?",
+    a: "Paths are mown as needed. Trees are inspected to prevent disease. Future woodland management includes coppicing and pruning.",
+  },
+  {
+    q: "How are the graves dug and prepared?",
+    a: "All graves are dug by hand. On the day of the funeral the grave is dressed for safe access. Seating can be provided at the graveside.",
+  },
+  {
+    q: "Can we have music at the site?",
+    a: "There is no electricity at the graveside for recorded music, but you are welcome to bring a portable device or live music, provided it does not disturb neighbours.",
+  },
+  {
+    q: "Is there anywhere to hold a gathering before or after the burial?",
+    a: "Yes — an open timber shelter on site seats about 30 people. You are welcome to decorate it. Our Useful Links page also lists local public houses.",
+  },
+  {
+    q: "Is the burial plot for local people only?",
+    a: "No. The burial site is open to anyone.",
+  },
+  {
+    q: "Do you have disabled access?",
+    a: "This is a natural burial site with no hard-standing paths, hand rails or mobility aids. The ground is uneven in places and wheelchairs or mobility aids may find some areas difficult. We can accommodate special seating and help with transport from the car park to the shelter if required — please discuss any needs when booking or attending.",
+  },
+];
+---
+
+<BaseLayout
+  title="FAQs"
+  description="Frequently asked questions about funerals, plots and visiting Beer Cross Woodland Burials."
+>
+  <section class="page-hero">
+    <div class="wrap-narrow">
+      <p class="eyebrow">Questions</p>
+      <h1>FAQs</h1>
+      <p class="lede">Practical answers about arranging a burial, booking a plot and visiting the site.</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap-narrow faq">
+      {
+        faqs.map((item) => (
+          <details>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))
+      }
+      <p style="margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
+        <a class="btn btn-phone" href="tel:01363877807">Call 01363 877807</a>
+        <a class="btn btn-secondary" href="/contact">Send a short message</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

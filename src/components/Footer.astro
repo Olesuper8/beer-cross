@@ -1,0 +1,155 @@
+---
+import Logo from "./Logo.astro";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-logo">
+        <Logo />
+      </div>
+      <p>
+        A woodland burial ground on the edge of Dartmoor, Devon. Member of The Association of
+        Natural Burial Grounds.
+      </p>
+    </div>
+
+    <div>
+      <h2>Visit</h2>
+      <p>Beer Cross, Sampford Courtenay, Okehampton, Devon</p>
+      <p><strong>Open to visit at any time</strong> — the site is unmanned.</p>
+      <p><a href="/directions">Directions &amp; hours</a></p>
+    </div>
+
+    <div>
+      <h2>Contact</h2>
+      <p>Christopher Voaden — Site Operator</p>
+      <p><a class="footer-phone" href="tel:01363877807">01363 877807</a></p>
+      <p>
+        <a href="mailto:info@beercrosswoodlandburials.co.uk">info@beercrosswoodlandburials.co.uk</a>
+      </p>
+    </div>
+
+    <div class="footer-badge">
+      <a
+        href="https://www.naturaldeath.org.uk/index.php?page=the-anbg"
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        <img
+          src="/images/site/anbg-logo.jpg"
+          alt="Association of Natural Burial Grounds"
+          width="120"
+          height="120"
+        />
+      </a>
+      <div class="social">
+        <a href="https://www.facebook.com/beercrosswood/" rel="noopener noreferrer" target="_blank"
+          >Facebook</a
+        >
+        <a href="https://twitter.com/BeerCrossWood" rel="noopener noreferrer" target="_blank"
+          >X / Twitter</a
+        >
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap footer-bottom">
+    <p>© Beer Cross Woodland Burials {year}</p>
+    <nav aria-label="Footer">
+      <a href="/faqs">FAQs</a>
+      <a href="/terms">Terms &amp; Conditions</a>
+      <a href="/useful-links">Useful Links</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+    padding: 3.25rem 0 1.5rem;
+    background: var(--cream-deep);
+    border-top: 1px solid var(--line);
+  }
+
+  .footer-grid {
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (min-width: 800px) {
+    .footer-grid {
+      grid-template-columns: 1.35fr 1fr 1fr auto;
+      align-items: start;
+    }
+  }
+
+  .footer-logo {
+    width: 8.5rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .site-footer h2 {
+    font-size: 1.05rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .site-footer p {
+    margin: 0 0 0.45rem;
+    color: var(--muted);
+    max-width: 28rem;
+    font-size: 1.05rem;
+  }
+
+  .footer-phone {
+    font-weight: 700;
+    font-size: 1.15rem;
+    text-decoration: none;
+  }
+
+  .footer-badge {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+
+  .footer-badge img {
+    width: 4.75rem;
+    height: auto;
+    border-radius: var(--radius);
+    background: #fff;
+  }
+
+  .social {
+    display: flex;
+    gap: 1rem;
+    font-size: 1rem;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-top: 2.5rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+
+  .footer-bottom nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem 1.25rem;
+  }
+
+  .footer-bottom a {
+    text-decoration: none;
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+  }
+</style>

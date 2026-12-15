@@ -1,0 +1,142 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Burials & Plots"
+  description="Woodland burials and plot reservations at Beer Cross — for funerals now, or planning ahead."
+>
+  <section class="page-hero">
+    <div class="wrap-narrow">
+      <p class="eyebrow">Burials &amp; plots</p>
+      <h1>Woodland burial, explained plainly</h1>
+      <p class="lede">
+        A woodland burial returns the deceased to the earth in a biodegradable coffin or shroud,
+        within a living woodland. You can arrange a funeral now, or reserve a plot ahead of time.
+      </p>
+      <div class="path-links">
+        <a class="btn btn-phone" href="tel:01363877807">Need a burial now? Call</a>
+        <a class="btn btn-secondary" href="/prices">Reserve a plot — see prices</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap split">
+      <div class="prose">
+        <p>
+          The ethos behind a woodland burial is to reduce the environmental impact of
+          interment. At Beer Cross we encourage freedom to choose how the funeral is
+          undertaken, in a rural setting close to Dartmoor.
+        </p>
+        <p>
+          When a burial takes place, the family don’t always have to use a funeral director.
+          It is becoming more common for families to undertake a funeral themselves. Since
+          the site began, many funerals have been arranged by families without a funeral
+          director.
+        </p>
+        <p>
+          Living funerals can also be held at Beer Cross — often when someone has booked a
+          plot and wishes to hold a celebration of their life while they are still present.
+          The shelter can seat about 30 people formally, or when the weather is good the
+          ceremony can take place outside.
+        </p>
+      </div>
+      <div class="media-frame">
+        <img
+          src="/images/gallery/large/_EGM2937-2.jpg"
+          alt="Native trees planted across the Beer Cross burial ground"
+          width="2048"
+          height="1366"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split split-reverse">
+      <div class="media-frame">
+        <img
+          src="/images/site/burial-scene.jpg"
+          alt="A woodland burial setting with flowers and young trees"
+          width="1400"
+          height="2100"
+          loading="lazy"
+        />
+      </div>
+      <div class="prose">
+        <h2>A habitat for wildlife</h2>
+        <p>
+          The burial site is maintained to encourage wildlife within a woodland habitat.
+          With the owner’s experience of woodland management, the future of the site is both
+          sustainable and unique to the local area.
+        </p>
+        <p>
+          Coffins made from sustainable products are encouraged. Our
+          <a href="/useful-links">useful links</a> section lists coffins from local craftsmen
+          that we permit.
+        </p>
+        <p>
+          The site is planted with native hardwood trees. In years to come a mature six-acre
+          woodland will develop — a tranquil place to return to through the changing seasons.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section atmosphere">
+    <div class="wrap-narrow">
+      <h2>Did you know?</h2>
+      <ul class="facts">
+        <li>The ground is planted with cherry, field maple, spindle, ash, oak, walnut and hazel.</li>
+        <li>The long-term plan is to coppice the trees, allowing renewal of memorials and woodland for years to come.</li>
+        <li>You can visit the site whenever you wish.</li>
+        <li>Unlike many traditional cemeteries, Beer Cross will never be redeveloped or reused by other families — the site returns to nature.</li>
+        <li>Beer Cross is the closest woodland burial site to Dartmoor.</li>
+        <li>We can help with coffin choice and with arranging a funeral yourself.</li>
+        <li>There have been 91 burials to date.</li>
+      </ul>
+      <p style="margin-top: 2rem;">
+        <a class="btn btn-primary" href="/contact">Ask about a plot</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .path-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .atmosphere {
+    background: var(--cream-deep);
+  }
+
+  .facts {
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .facts li {
+    position: relative;
+    padding: 1rem 0 1rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+  }
+
+  .facts li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.45rem;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--sage);
+  }
+</style>

@@ -1,0 +1,81 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Prices"
+  description="Clear plot and interment fees for Beer Cross Woodland Burials — published upfront."
+>
+  <section class="page-hero">
+    <div class="wrap-narrow">
+      <p class="eyebrow">Fees</p>
+      <h1>Prices</h1>
+      <p class="lede">
+        These are our current fees. Plot fees reserve a space for the future. Interment fees are
+        paid at the time of burial.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap-narrow">
+      <h2>Plot fees</h2>
+      <div class="price-list">
+        <div class="price-row">
+          <span>Single plot — full burial</span>
+          <strong>£800</strong>
+        </div>
+        <div class="price-row">
+          <span>Ashes plot</span>
+          <strong>£450</strong>
+        </div>
+      </div>
+
+      <h2>Interment fees</h2>
+      <div class="price-list">
+        <div class="price-row">
+          <span>Per full interment</span>
+          <strong>£400</strong>
+        </div>
+        <div class="price-row">
+          <span>Per ash interment</span>
+          <strong>£200</strong>
+        </div>
+        <div class="price-row">
+          <span>Ash grave preparation</span>
+          <strong>£150</strong>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p>
+          If, after viewing the site, you want to book, the plot fee of £800 is payable when
+          booking. This reserves a plot for the future. The balance is due at the time of
+          interment.
+        </p>
+        <p>We cannot take payment by instalments.</p>
+        <p>
+          These fees cover Beer Cross services only. They do not include a funeral director or a
+          grave digger charged separately.
+        </p>
+        <p>
+          No burial fee is charged for those under the age of 16; only the plot fee applies.
+        </p>
+      </div>
+
+      <div class="price-cta">
+        <a class="btn btn-phone" href="tel:01363877807">Call about booking</a>
+        <a class="btn btn-secondary" href="/contact">Send a short message</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .price-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+</style>

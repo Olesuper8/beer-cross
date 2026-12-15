@@ -1,0 +1,354 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Home"
+  description="Beer Cross Woodland Burials — a natural burial ground at Sampford Courtenay on the edge of Dartmoor. Open to visit anytime. Call 01363 877807."
+>
+  <!-- Above-fold essentials for high-stress visitors -->
+  <section class="essentials" aria-label="Essential information">
+    <div class="essentials-photo">
+      <img
+        class="hero-photo"
+        src="/images/gallery/large/_EGM2979-2.jpg"
+        alt="Wide landscape towards Belstone Tor from Beer Cross Woodland Burials"
+        width="2048"
+        height="1366"
+        fetchpriority="high"
+      />
+    </div>
+
+    <div class="essentials-panel reveal">
+      <p class="eyebrow">Woodland burial ground</p>
+      <h1>Beer Cross</h1>
+      <p class="where">
+        Sampford Courtenay, near Okehampton — on the edge of Dartmoor, Devon.
+      </p>
+
+      <dl class="facts">
+        <div>
+          <dt>Opening hours</dt>
+          <dd>
+            Open to visit <strong>any time</strong>. The site is unmanned. Dogs must be on a lead
+            within the burial ground.
+          </dd>
+        </div>
+        <div>
+          <dt>Telephone</dt>
+          <dd>
+            <a class="btn btn-phone" href="tel:01363877807">01363 877807</a>
+          </dd>
+        </div>
+      </dl>
+
+      <p class="essentials-note">
+        Christopher Voaden, site operator. Member of The Association of Natural Burial Grounds.
+      </p>
+    </div>
+  </section>
+
+  <!-- At-need vs pre-need -->
+  <section class="section journeys" aria-labelledby="journeys-heading">
+    <div class="wrap">
+      <div class="journeys-intro">
+        <p class="eyebrow">How can we help?</p>
+        <h2 id="journeys-heading">Choose the path that fits your situation</h2>
+      </div>
+
+      <div class="journey-grid">
+        <article class="journey">
+          <p class="journey-label">If you need a funeral soon</p>
+          <h3>Someone has died, or a funeral is imminent</h3>
+          <p>
+            Call us first. We can help with a plot, a burial date, and practical steps — with or
+            without a funeral director.
+          </p>
+          <div class="journey-actions">
+            <a class="btn btn-primary" href="tel:01363877807">Call now</a>
+            <a class="btn btn-secondary" href="/contact">Contact details</a>
+          </div>
+        </article>
+
+        <article class="journey journey-pre">
+          <p class="journey-label">If you are planning ahead</p>
+          <h3>Reserving a plot for the future</h3>
+          <p>
+            Visit the grounds when it suits you, then reserve a plot with a clear one-off plot fee.
+            The burial fee is paid later, at the time of interment.
+          </p>
+          <div class="journey-actions">
+            <a class="btn btn-secondary" href="/prices">See prices</a>
+            <a class="btn btn-secondary" href="/woodland-burials">Burials &amp; plots</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transparent pricing -->
+  <section class="section section-tight prices-preview" aria-labelledby="prices-heading">
+    <div class="wrap">
+      <p class="eyebrow">Fees</p>
+      <h2 id="prices-heading">Clear prices</h2>
+      <p class="lede">
+        Plot fees reserve a space. Interment fees are due at the time of burial. No enquiry form
+        required to see the figures.
+      </p>
+
+      <div class="price-list">
+        <div class="price-row">
+          <span>Single plot — full burial</span>
+          <strong>£800</strong>
+        </div>
+        <div class="price-row">
+          <span>Ashes plot</span>
+          <strong>£450</strong>
+        </div>
+        <div class="price-row">
+          <span>Full interment</span>
+          <strong>£400</strong>
+        </div>
+        <div class="price-row">
+          <span>Ash interment</span>
+          <strong>£200</strong>
+        </div>
+      </div>
+
+      <p>
+        <a class="btn btn-secondary" href="/prices">Full price list &amp; notes</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- The grounds -->
+  <section class="section grounds" aria-labelledby="grounds-heading">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">The grounds</p>
+        <h2 id="grounds-heading">Six acres returning to natural woodland</h2>
+        <div class="prose">
+          <p>
+            Beer Cross is a woodland burial ground of former pasture, planted with about 3,500
+            native broadleaf trees. Plots sit within a one-acre section with views of Cosdon Hill,
+            Beacon and Belstone Tor.
+          </p>
+          <p>
+            Graves are hand-dug. We encourage biodegradable coffins or shrouds. Families may plant
+            native bulbs; man-made memorials are not left on graves.
+          </p>
+        </div>
+        <p class="section-cta">
+          <a class="btn btn-primary" href="/gallery">See photographs of the grounds</a>
+        </p>
+      </div>
+      <div class="media-frame landscape">
+        <img
+          src="/images/gallery/large/_EGM2870-2.jpg"
+          alt="Young trees and meadow at Beer Cross Woodland Burials"
+          width="2048"
+          height="1366"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight atmosphere">
+    <div class="wrap split split-reverse">
+      <div class="media-frame">
+        <img
+          src="/images/gallery/large/_EGM2887-2.jpg"
+          alt="Detail of the woodland site at Beer Cross"
+          width="1366"
+          height="2048"
+          loading="lazy"
+        />
+      </div>
+      <div>
+        <p class="eyebrow">Visiting</p>
+        <h2>Come when you need to</h2>
+        <p class="lede">
+          Park on the gravel hardstanding by the barn. Paths are mown as needed. There is a timber
+          shelter for gatherings of about 30 people.
+        </p>
+        <p class="section-cta">
+          <a class="btn btn-secondary" href="/directions">Directions &amp; hours</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .essentials {
+    display: grid;
+    background: var(--forest);
+    color: var(--cream);
+  }
+
+  @media (min-width: 900px) {
+    .essentials {
+      grid-template-columns: 1.15fr 0.85fr;
+      min-height: min(88svh, 44rem);
+    }
+  }
+
+  .essentials-photo {
+    min-height: 16rem;
+    overflow: hidden;
+  }
+
+  @media (min-width: 900px) {
+    .essentials-photo {
+      min-height: 100%;
+    }
+  }
+
+  .hero-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+    animation: drift 24s var(--ease) alternate infinite;
+  }
+
+  .essentials-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(1.75rem, 5vw, 3.25rem);
+    background:
+      linear-gradient(160deg, #334533 0%, var(--forest) 55%, #263326 100%);
+  }
+
+  .essentials-panel .eyebrow {
+    color: color-mix(in srgb, var(--cream) 72%, var(--sage));
+  }
+
+  .essentials-panel h1 {
+    margin: 0 0 0.55rem;
+    color: #faf8f3;
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+  }
+
+  .where {
+    margin: 0 0 1.5rem;
+    font-size: clamp(1.1rem, 2vw, 1.25rem);
+    line-height: 1.5;
+    color: #e8e4da;
+    max-width: 28rem;
+  }
+
+  .facts {
+    margin: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .facts dt {
+    margin: 0 0 0.3rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #c5cbbf;
+  }
+
+  .facts dd {
+    margin: 0;
+    font-size: 1.15rem;
+    color: #faf8f3;
+  }
+
+  .essentials-note {
+    margin: 1.5rem 0 0;
+    font-size: 0.98rem;
+    color: #c9c4b8;
+    max-width: 28rem;
+  }
+
+  .essentials .btn-phone {
+    background: #faf8f3;
+    color: var(--forest);
+  }
+
+  .essentials .btn-phone:hover {
+    background: #fff;
+    color: var(--forest);
+  }
+
+  .journeys-intro {
+    margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+    max-width: 36rem;
+  }
+
+  .journey-grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (min-width: 800px) {
+    .journey-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+  }
+
+  .journey {
+    padding: clamp(1.35rem, 3vw, 1.85rem);
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .journey-pre {
+    background: color-mix(in srgb, var(--cream-deep) 55%, #fff);
+  }
+
+  .journey-label {
+    margin: 0 0 0.65rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--moss);
+  }
+
+  .journey h3 {
+    margin-bottom: 0.65rem;
+  }
+
+  .journey p {
+    color: var(--muted);
+  }
+
+  .journey-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1.35rem;
+  }
+
+  .prices-preview {
+    background: #fff;
+    border-block: 1px solid var(--line);
+  }
+
+  .section-cta {
+    margin-top: 1.5rem;
+  }
+
+  .atmosphere {
+    background: var(--cream-deep);
+  }
+
+  @keyframes drift {
+    from {
+      transform: scale(1.02);
+    }
+    to {
+      transform: scale(1.07) translate3d(-1%, -0.5%, 0);
+    }
+  }
+</style>

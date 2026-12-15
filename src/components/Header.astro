@@ -1,0 +1,209 @@
+---
+import Logo from "./Logo.astro";
+
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/woodland-burials", label: "Burials & Plots" },
+  { href: "/directions", label: "Visiting & Hours" },
+  { href: "/prices", label: "Prices" },
+  { href: "/gallery", label: "The Grounds" },
+  { href: "/contact", label: "Contact" },
+];
+
+function isActive(href: string) {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Beer Cross Woodland Burials home">
+      <span class="brand-mark">
+        <Logo />
+      </span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      <span class="sr-only">Menu</span>
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" data-nav aria-label="Primary">
+      <ul>
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} aria-current={isActive(link.href) ? "page" : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="nav-phone" href="tel:01363877807">Call 01363 877807</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--cream) 92%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    min-height: 4.5rem;
+    padding-block: 0.55rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    flex-shrink: 0;
+  }
+
+  .brand-mark {
+    display: block;
+    width: 7.75rem;
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+  }
+
+  .site-nav ul {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.15rem 0.35rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.98rem;
+    font-weight: 600;
+    padding: 0.55rem 0.7rem;
+    min-height: var(--tap);
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--radius);
+    white-space: nowrap;
+  }
+
+  .site-nav a:hover {
+    color: var(--forest);
+    background: color-mix(in srgb, var(--cream-deep) 70%, transparent);
+  }
+
+  .site-nav a[aria-current="page"] {
+    color: var(--forest);
+    background: color-mix(in srgb, var(--cream-deep) 85%, #fff);
+  }
+
+  .nav-phone {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: none;
+    width: var(--tap);
+    height: var(--tap);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    background: #fff;
+    padding: 0.7rem;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .nav-toggle span {
+    display: block;
+    height: 2px;
+    background: var(--forest);
+    border-radius: 1px;
+  }
+
+  @media (max-width: 979px) {
+    .nav-toggle {
+      display: inline-flex;
+    }
+
+    .site-nav {
+      position: absolute;
+      left: var(--space);
+      right: var(--space);
+      top: calc(100% + 0.35rem);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 0.35rem;
+      padding: 0.85rem 1.1rem 1.1rem;
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .site-nav.open {
+      display: flex;
+    }
+
+    .site-nav ul {
+      flex-direction: column;
+      align-items: stretch;
+      flex-wrap: wrap;
+      gap: 0.1rem;
+    }
+
+    .site-nav a {
+      display: flex;
+      width: 100%;
+      padding: 0.75rem 0.65rem;
+    }
+
+    .nav-phone {
+      display: inline-flex;
+      margin-top: 0.75rem;
+      width: 100%;
+      justify-content: center;
+      min-height: var(--tap);
+      border-radius: var(--radius);
+      background: var(--moss);
+      color: #fff !important;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .nav-phone:hover {
+      background: var(--forest);
+      color: #fff !important;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector("[data-nav-toggle]");
+  const nav = document.querySelector("[data-nav]");
+
+  toggle?.addEventListener("click", () => {
+    const open = nav?.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+</script>

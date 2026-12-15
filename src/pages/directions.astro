@@ -1,0 +1,165 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const routes = [
+  {
+    title: "From Okehampton",
+    rows: [
+      ["0.0", "White Hart Hotel, Okehampton. Take B3260 towards Exeter. Continue straight on at traffic lights by police station."],
+      ["1.3 miles", "Continue past Texaco garage. Continue over dual carriageway."],
+      ["2.1 miles", "Continue past BP services towards Sticklepath."],
+      ["2.3 miles", "Turn left at Tongue End junction, signposted Sampford Courtenay. Take unnamed road, continue over the dual carriageway, then straight on toward Sampford Courtenay."],
+      ["2.8 miles", "Beer Cross Woodland. Turn left into the field entrance just after Taw Green T-junction. Large barn to the left; field and timber shelter to your right. Park on the gravel hardstanding."],
+    ],
+  },
+  {
+    title: "From Bow",
+    rows: [
+      ["0.0", "Take the A3072 to Okehampton."],
+      ["4.3 miles", "Continue straight on at De Bathe Cross."],
+      ["4.9 miles", "Continue straight on at Newland Cross towards Okehampton. Ignore the sign directing to Sampford Courtenay."],
+      ["5 miles", "Continue straight on under Iron Bridge."],
+      ["6 miles", "Continue straight on at Beacon Cross."],
+      ["6.2 miles", "Past The Countryman (to your right)."],
+      ["6.9 miles", "Turn left at Belstone Corner (on the left where the road bends sharply right, just before the railway bridge and station)."],
+      ["7.0 miles", "Follow unmarked road signed to Belstone and Sticklepath."],
+      ["8.3 miles", "Continue straight on at Churchill junction towards Sticklepath."],
+      ["8.8 miles", "Beer Cross Woodland. Turn right into the field entrance just before Taw Green T-junction. Park on the gravel hardstanding."],
+    ],
+  },
+  {
+    title: "From Sticklepath",
+    rows: [
+      ["0.0", "Finch Foundry, Sticklepath. Take the main road out of Sticklepath towards Okehampton."],
+      ["1.3 miles", "Turn right at Tongue End junction, signposted Sampford Courtenay. Continue over the dual carriageway, then straight on toward Sampford Courtenay."],
+      ["1.8 miles", "Beer Cross Woodland. Turn left into the field entrance just after Taw Green T-junction. Park on the gravel hardstanding."],
+    ],
+  },
+  {
+    title: "From Launceston / Plymouth / Tavistock",
+    rows: [
+      ["", "At Sourton Down take A30 to Exeter. Continue past the first exit signposted Okehampton."],
+      ["", "Take the second A30 exit, signposted Okehampton B3260 (also signed “Services & Finch Foundry”)."],
+      ["", "Turn right onto B3260 towards Belstone, Sticklepath & South Zeal. Continue past BP Garage towards Sticklepath."],
+      ["0.0", "After about 100 yards take the next left at Tongue End junction, signposted Sampford Courtenay. Continue over the dual carriageway, then straight on toward Sampford Courtenay."],
+      ["0.5 miles", "Beer Cross Woodland. Turn left into the field entrance just after Taw Green T-junction. Park on the gravel hardstanding."],
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Visiting & Hours"
+  description="Opening hours and directions to Beer Cross Woodland Burials near Sampford Courtenay, Okehampton, Devon."
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="visit-intro">
+        <div>
+          <p class="eyebrow">Visiting &amp; hours</p>
+          <h1>Come whenever you need to</h1>
+          <p class="lede">
+            The burial ground is open to visit at any time of day. It is unmanned — if you need help
+            finding us, call <a href="tel:01363877807">01363 877807</a>.
+          </p>
+
+          <dl class="hours">
+            <div>
+              <dt>Today</dt>
+              <dd>Open to visit — no appointment needed</dd>
+            </div>
+            <div>
+              <dt>Parking</dt>
+              <dd>Gravel hardstanding by the barn</dd>
+            </div>
+            <div>
+              <dt>Address</dt>
+              <dd>Beer Cross, Sampford Courtenay, Okehampton, Devon</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="media-frame visit-photo">
+          <img
+            src="/images/site/DSC_0039-e1504032988488.jpg"
+            alt="The Beer Cross fingerpost pointing to Belstone, Sticklepath and Sampford Courtenay"
+            width="2592"
+            height="3872"
+            loading="eager"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap-narrow">
+      <h2>Directions</h2>
+      <p class="lede" style="margin-bottom: 2rem;">
+        The site is rural. Set your trip counter to zero and use the mileage markers below.
+      </p>
+
+      {
+        routes.map((route) => (
+          <div class="dir-block">
+            <h3>{route.title}</h3>
+            <table class="dir-table">
+              <tbody>
+                {route.rows.map(([mile, text]) => (
+                  <tr>
+                    <th scope="row">{mile || "—"}</th>
+                    <td>{text}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))
+      }
+
+      <p style="margin-top: 2.5rem;">
+        <a class="btn btn-phone" href="tel:01363877807">Call for help finding the site</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .visit-intro {
+    display: grid;
+    gap: clamp(1.75rem, 4vw, 3rem);
+    align-items: end;
+  }
+
+  @media (min-width: 860px) {
+    .visit-intro {
+      grid-template-columns: minmax(0, 1.15fr) minmax(13rem, 18rem);
+    }
+  }
+
+  .hours {
+    margin: 1.75rem 0 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .hours dt {
+    margin: 0 0 0.2rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sage);
+  }
+
+  .hours dd {
+    margin: 0;
+    font-size: 1.12rem;
+    color: var(--charcoal);
+  }
+
+  .visit-photo {
+    aspect-ratio: 3 / 4;
+    max-height: 26rem;
+  }
+</style>

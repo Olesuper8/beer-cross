@@ -1,0 +1,120 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Contact"
+  description="Contact Christopher Voaden at Beer Cross Woodland Burials — telephone, email, or a short message."
+>
+  <section class="page-hero">
+    <div class="wrap-narrow">
+      <p class="eyebrow">Contact</p>
+      <h1>Talk to us</h1>
+      <p class="lede">
+        The burial ground is unmanned. Christopher Voaden, the site operator, reads every message
+        and aims to reply within one working day.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap contact-layout">
+      <div>
+        <h2>Call or email</h2>
+        <p class="name">Christopher Voaden</p>
+        <p>
+          <a class="btn btn-phone" href="tel:01363877807">01363 877807</a>
+        </p>
+        <p class="email-line">
+          <a href="mailto:info@beercrosswoodlandburials.co.uk">info@beercrosswoodlandburials.co.uk</a>
+        </p>
+
+        <h3>Site address</h3>
+        <p>
+          Beer Cross<br />
+          Sampford Courtenay<br />
+          Okehampton<br />
+          Devon
+        </p>
+        <p><a href="/directions">Directions &amp; hours</a></p>
+
+        <h3>Correspondence</h3>
+        <p>
+          Amaury Cottage<br />
+          Chulmleigh Road<br />
+          Morchard Bishop<br />
+          Devon EX17 6NZ
+        </p>
+      </div>
+
+      <div>
+        <h2>Send a short message</h2>
+        <p class="form-note">
+          Three fields only. Tell us whether you need help now, or want to reserve a plot.
+        </p>
+
+        <form class="contact-form" method="get" action="mailto:info@beercrosswoodlandburials.co.uk" enctype="text/plain">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="reply">Phone or email</label>
+            <input id="reply" name="reply" type="text" autocomplete="tel" required />
+          </div>
+          <div class="field">
+            <label for="message">How can we help?</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Open email to send</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-layout {
+    display: grid;
+    gap: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  @media (min-width: 860px) {
+    .contact-layout {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .name {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    color: var(--forest);
+    margin-bottom: 1rem;
+  }
+
+  .email-line {
+    margin: 1rem 0 1.75rem;
+  }
+
+  .contact-layout h3 {
+    margin-top: 1.75rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .contact-layout p {
+    color: var(--muted);
+  }
+
+  .form-note {
+    margin-bottom: 1.25rem;
+    color: var(--muted);
+  }
+
+  .contact-form {
+    padding: 1.35rem;
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+  }
+</style>

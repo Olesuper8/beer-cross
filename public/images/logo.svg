@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-labelledby="logoTitle">
+  <title id="logoTitle">Beer Cross Woodland Burials</title>
+  <defs>
+    <style>
+      .word {
+        font-family: "Libre Baskerville", "Palatino Linotype", Palatino, Georgia, serif;
+        font-weight: 700;
+        font-size: 64px;
+        letter-spacing: 0.08em;
+        fill: #5c3018;
+        stroke: #3d1f0e;
+        stroke-width: 1.2;
+        paint-order: stroke fill;
+      }
+      .word-inner {
+        font-family: "Libre Baskerville", "Palatino Linotype", Palatino, Georgia, serif;
+        font-weight: 700;
+        font-size: 64px;
+        letter-spacing: 0.08em;
+        fill: none;
+        stroke: #8b5a2b;
+        stroke-width: 1.5;
+        opacity: 0.85;
+      }
+      .tag {
+        font-family: "Caveat", "Segoe Script", "Brush Script MT", cursive;
+        font-size: 36px;
+        fill: #7fbf3a;
+      }
+    </style>
+  </defs>
+
+  <!-- Leaf spray -->
+  <g transform="translate(248 18) rotate(18)" fill="#7fbf3a">
+    <path d="M8 78 C8 48 20 22 34 4 C48 22 60 48 60 78 C48 70 20 70 8 78Z" opacity="0.95"/>
+    <ellipse cx="18" cy="42" rx="9" ry="16" transform="rotate(-28 18 42)"/>
+    <ellipse cx="50" cy="42" rx="9" ry="16" transform="rotate(28 50 42)"/>
+    <ellipse cx="12" cy="58" rx="8" ry="14" transform="rotate(-38 12 58)"/>
+    <ellipse cx="56" cy="58" rx="8" ry="14" transform="rotate(38 56 58)"/>
+    <ellipse cx="22" cy="28" rx="7" ry="13" transform="rotate(-18 22 28)"/>
+    <ellipse cx="46" cy="28" rx="7" ry="13" transform="rotate(18 46 28)"/>
+    <ellipse cx="34" cy="18" rx="6" ry="12"/>
+    <rect x="32" y="40" width="4" height="42" rx="2"/>
+  </g>
+
+  <text class="word" x="12" y="72">BEER</text>
+  <text class="word-inner" x="12" y="72">BEER</text>
+  <text class="word" x="12" y="132">CROSS</text>
+  <text class="word-inner" x="12" y="132">CROSS</text>
+  <text class="tag" x="18" y="178">Woodland Burials</text>
+</svg>

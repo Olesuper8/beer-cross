@@ -1,0 +1,134 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const groups = [
+  {
+    title: "Help & advice",
+    links: [
+      {
+        href: "https://www.naturaldeath.org.uk/",
+        label: "The Natural Death Centre",
+        note: "Charity supporting anyone planning a funeral for themselves or a loved one.",
+      },
+      {
+        href: "https://www.naturaldeath.org.uk/index.php?page=the-anbg",
+        label: "The Association of Natural Burial Grounds (ANBG)",
+        note: "Professional body for natural burial grounds. Beer Cross is a member.",
+      },
+      {
+        href: "https://www.goodfuneralguide.co.uk/",
+        label: "The Good Funeral Guide",
+        note: "Independent consumer advice on funerals.",
+      },
+      {
+        href: "https://www.devon.gov.uk/",
+        label: "Registry offices in Devon",
+        note: "District and office contact details via Devon County Council.",
+      },
+      {
+        href: "https://saif.org.uk/",
+        label: "SAIF — National Society of Allied and Independent Funeral Directors",
+        note: "Directory of independent funeral directors across the UK.",
+      },
+      {
+        href: "https://www.hospiscare.co.uk/",
+        label: "Hospiscare",
+        note: "Local charity supporting those who are terminally ill.",
+      },
+      {
+        href: "https://www.rowlandbrothersinternational.com/",
+        label: "Rowland Brothers International",
+        note: "Repatriation service.",
+      },
+    ],
+  },
+  {
+    title: "Coffins / shrouds",
+    links: [
+      {
+        href: "https://www.bellacouche.com/",
+        label: "Bellacouche",
+        note: "Felt coffins made in Moretonhampstead — local to Beer Cross.",
+      },
+      {
+        href: "https://www.willowbaskets.co.uk/",
+        label: "Somerset Willow Company",
+        note: "Willow coffins and products; materials grown in Somerset.",
+      },
+      {
+        href: "https://www.englishwillowbaskets.co.uk/",
+        label: "English Willow",
+        note: "Willow coffins made in Taunton.",
+      },
+      {
+        href: "https://www.musgrovewillows.co.uk/",
+        label: "Musgrove Willows",
+        note: "Willow coffins from Bridgwater.",
+      },
+      {
+        href: "https://www.ecoffins.co.uk/",
+        label: "Ecoffins",
+        note: "Environmentally considered coffins available to the public.",
+      },
+    ],
+  },
+  {
+    title: "Local accommodation and public houses",
+    links: [
+      {
+        href: "https://www.thetors.co.uk/",
+        label: "The Tors — Belstone",
+        note: "Local pub with accommodation, about a mile away.",
+      },
+      {
+        href: "https://www.tawriverinn.co.uk/",
+        label: "Taw River Inn",
+        note: "Pub in Sticklepath, about two miles from the site.",
+      },
+      {
+        href: "https://www.oxenhamarms.com/",
+        label: "The Oxenham Arms",
+        note: "Historic Devon inn for food and accommodation, about two miles away.",
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Useful Links"
+  description="Helpful organisations, coffin makers and local places near Beer Cross Woodland Burials."
+>
+  <section class="page-hero">
+    <div class="wrap-narrow">
+      <p class="eyebrow">Resources</p>
+      <h1>Useful links</h1>
+      <p class="lede">
+        Organisations and makers within reach of the burial ground, plus guidance if you are
+        arranging a funeral yourself.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap-narrow">
+      {
+        groups.map((group) => (
+          <div class="links-group">
+            <h2>{group.title}</h2>
+            <ul>
+              {group.links.map((link) => (
+                <li>
+                  <a href={link.href} rel="noopener noreferrer" target="_blank">
+                    {link.label}
+                  </a>
+                  <span> — {link.note}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

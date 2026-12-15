@@ -1,0 +1,155 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { galleryItems } from "../data/gallery";
+---
+
+<BaseLayout
+  title="The Grounds"
+  description="Real photographs of Beer Cross Woodland Burials — trees, shelter, meadow and views towards Dartmoor."
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">The grounds</p>
+      <h1>Photographs of the site</h1>
+      <p class="lede">
+        These are photographs of Beer Cross itself — young woodland, meadow paths, the timber
+        shelter and views towards Dartmoor.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <ul class="gallery" data-gallery>
+        {
+          galleryItems.map((item) => (
+            <li class={item.portrait ? "portrait" : "landscape"}>
+              <button
+                type="button"
+                class="gallery-item"
+                data-large={item.large}
+                data-alt={item.alt}
+                aria-label={`View larger: ${item.alt}`}
+              >
+                <img
+                  src={item.thumb}
+                  srcset={`${item.thumb} 500w, ${item.large} 1400w`}
+                  sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 280px"
+                  alt={item.alt}
+                  width={item.portrait ? 333 : 500}
+                  height={item.portrait ? 500 : 333}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <dialog class="lightbox" data-lightbox>
+    <form method="dialog">
+      <button class="lightbox-close" value="close" aria-label="Close">Close</button>
+    </form>
+    <img data-lightbox-img alt="" />
+  </dialog>
+</BaseLayout>
+
+<style>
+  .gallery {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 2;
+    gap: 0.85rem;
+  }
+
+  @media (min-width: 700px) {
+    .gallery {
+      columns: 3;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .gallery {
+      columns: 4;
+    }
+  }
+
+  .gallery li {
+    break-inside: avoid;
+    margin-bottom: 0.85rem;
+  }
+
+  .gallery-item {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+
+  .gallery-item img {
+    width: 100%;
+    transition: transform 500ms var(--ease);
+  }
+
+  .gallery-item:hover img,
+  .gallery-item:focus-visible img {
+    transform: scale(1.03);
+  }
+
+  .lightbox {
+    width: min(96vw, 68rem);
+    max-height: 92vh;
+    border: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  .lightbox::backdrop {
+    background: rgba(14, 20, 12, 0.82);
+  }
+
+  .lightbox img {
+    width: 100%;
+    max-height: 86vh;
+    object-fit: contain;
+    border-radius: var(--radius);
+  }
+
+  .lightbox-close {
+    position: absolute;
+    right: 0.5rem;
+    top: 0.5rem;
+    z-index: 2;
+    border: 0;
+    border-radius: var(--radius);
+    background: color-mix(in srgb, #fff 88%, transparent);
+    color: var(--pine);
+    font: inherit;
+    font-weight: 600;
+    padding: 0.45rem 0.8rem;
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  const gallery = document.querySelector("[data-gallery]");
+  const dialog = document.querySelector("[data-lightbox]") as HTMLDialogElement | null;
+  const dialogImg = document.querySelector("[data-lightbox-img]") as HTMLImageElement | null;
+
+  gallery?.addEventListener("click", (event) => {
+    const target = (event.target as HTMLElement).closest<HTMLButtonElement>(".gallery-item");
+    if (!target || !dialog || !dialogImg) return;
+
+    dialogImg.src = target.dataset.large || "";
+    dialogImg.alt = target.dataset.alt || "";
+    dialog.showModal();
+  });
+</script>
